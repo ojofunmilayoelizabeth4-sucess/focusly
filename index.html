@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f6f7f2">
+  <meta name="description" content="Focusly is a calm, simple Pomodoro timer for focused work and restorative breaks.">
+  <title>Focusly — Find Your Focus</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <header class="navbar">
+    <a class="brand" href="#" aria-label="Focusly home">
+      <span class="brand-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none"><path d="M12 21V11M12 14C5 14 4 8 4 5c6 0 8 4 8 9Zm0 3c7 0 8-6 8-9-6 0-8 4-8 9Z" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </span>
+      <span>focusly<span class="brand-dot">.</span></span>
+    </a>
+    <div class="nav-label"><span class="live-dot"></span> YOUR PERSONAL FOCUS SPACE</div>
+  </header>
+
+  <main class="main-container">
+    <section class="welcome-section">
+      <p class="eyebrow">A LITTLE MORE FOCUS, EVERY DAY</p>
+      <h1>Make time for <span>what matters.</span></h1>
+      <p class="welcome-description">Slow down, find your rhythm, and get things done.</p>
+    </section>
+
+    <section class="timer-card" aria-label="Pomodoro timer">
+      <div class="card-top">
+        <div>
+          <span class="section-label">YOUR SESSION</span>
+          <p class="session-caption">One step at a time.</p>
+        </div>
+        <div class="session-badge"><span class="badge-dot"></span><span id="sessionLabel">Deep focus</span></div>
+      </div>
+
+      <div class="mode-selector" role="group" aria-label="Select timer mode">
+        <button class="mode-btn active" type="button" data-mode="focus" aria-pressed="true">Focus <span class="mode-duration">25 min</span></button>
+        <button class="mode-btn" type="button" data-mode="short" aria-pressed="false">Short Break <span class="mode-duration">5 min</span></button>
+        <button class="mode-btn" type="button" data-mode="long" aria-pressed="false">Long Break <span class="mode-duration">15 min</span></button>
+      </div>
+
+      <div class="timer-area">
+        <div class="timer-ring" id="timerRing">
+          <svg class="progress-svg" viewBox="0 0 280 280" aria-hidden="true">
+            <circle class="ring-track" cx="140" cy="140" r="126"></circle>
+            <circle class="ring-progress" id="progressCircle" cx="140" cy="140" r="126"></circle>
+          </svg>
+          <div class="timer-content">
+            <span class="timer-overline" id="timerOverline">TIME TO FOCUS</span>
+            <time class="time-display" id="timeDisplay" aria-live="off">25:00</time>
+            <span class="timer-status" id="timerStatus">Ready when you are</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="timer-controls">
+        <button class="control-btn reset-btn" id="resetBtn" type="button" aria-label="Reset timer" title="Reset timer">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 0 2.64-6.36L3 8m0-5v5h5" /></svg>
+        </button>
+        <button class="start-btn" id="startBtn" type="button">
+          <svg id="startIcon" viewBox="0 0 24 24" aria-hidden="true"><path d="m8 5 11 7-11 7V5Z"/></svg>
+          <span id="startText">Start focusing</span>
+        </button>
+        <button class="control-btn skip-btn" id="skipBtn" type="button" aria-label="Skip to next mode" title="Skip mode">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5v14l11-7L5 5Zm14 0v14" /></svg>
+        </button>
+      </div>
+
+      <div class="completion-message" id="completionMessage" role="status" aria-live="polite" hidden></div>
+
+      <div class="reminder">
+        <div class="reminder-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none"><path d="M12 3v2m0 14v2M3 12h2m14 0h2M5.64 5.64l1.42 1.42m9.88 9.88 1.42 1.42m0-12.72-1.42 1.42m-9.88 9.88-1.42 1.42M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8Z" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+        </div>
+        <div>
+          <span class="reminder-title">A gentle reminder</span>
+          <p id="reminderText">Choose one task. Give it your full attention. You've got this.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="session-summary" aria-label="Focus session statistics">
+      <div class="summary-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none"><path d="M8 4h8v3a4 4 0 0 1-8 0V4Zm0 2H5v2a4 4 0 0 0 4 4m7-6h3v2a4 4 0 0 1-4 4m-3 0v4m-4 3h8m-6-3h4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </div>
+      <div class="summary-copy">
+        <span class="summary-label">FOCUS SESSIONS COMPLETED</span>
+        <strong id="sessionCount">0</strong>
+      </div>
+      <button class="reset-count-btn" id="resetCountBtn" type="button">Reset count</button>
+    </section>
+
+    <p class="footer-note">Small steps lead to meaningful progress. <span>✳</span></p>
+  </main>
+</body>
+</html>
